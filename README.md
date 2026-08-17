@@ -117,3 +117,19 @@ missing, the app shows a friendly error instead of crashing.
 - CSV export of applications
 - Email reminders before interviews
 - Kanban-style drag-and-drop status board
+
+
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/595051ef-ed56-4c3b-87d0-80347ee19c5e" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/8803f041-0b48-4fae-8dc0-78686a0e5b50" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/6a9ff021-30e8-422d-b575-3ff5976c50b1" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/c6e2b4a9-3f0c-45e0-87e9-957304f03be6" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/0461e41d-3515-4366-bbb9-a527b83e3b0e" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/fea6d5c7-a4f5-415c-9c2b-6702a5ebfe7f" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/2ff60b4e-edb8-4db1-bc6a-6b744ed2cf0e" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/6971fce4-26f5-43bd-8451-c808bfba126e" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/200c1382-956c-43c1-b995-7c726bc47317" />
+<img width="1920" height="1040" alt="image" src="https://github.com/user-attachments/assets/092a4c50-b273-4ed6-846b-6c56f76beb62" />
+
+
+
+
