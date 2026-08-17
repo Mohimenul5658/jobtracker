@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}{{ application.job_title }} - Job Tracker{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h2 class="mb-0">{{ application.job_title }}</h2>
+        <h5 class="text-muted">{{ application.company_name }}</h5>
+    </div>
+    <div>
+        <span class="badge bg-{{ application.status_badge_class }} fs-6">{{ application.get_status_display }}</span>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card p-3 mb-3">
+            <h5>Details</h5>
+            <table class="table table-sm mb-0">
+                <tr><th style="width:180px;">Location</th><td>{{ application.location|default:"—" }}</td></tr>
+                <tr><th>Salary</th><td>{{ application.salary|default:"—" }}</td></tr>
+                <tr><th>Category / Tags</th><td>
+                    {% for tag in application.tag_list %}<span class="badge bg-light text-dark border me-1">{{ tag }}</span>{% empty %}—{% endfor %}
+                </td></tr>
+                <tr><th>Job URL</th><td>{% if application.job_url %}<a href="{{ application.job_url }}" target="_blank" rel="noopener">{{ application.job_url }}</a>{% else %}—{% endif %}</td></tr>
+                <tr><th>Application Date</th><td>{{ application.application_date }}</td></tr>
+            </table>
+        </div>
+
+        <div class="card p-3 mb-3">
+            <h5>Job Description</h5>
+            <p style="white-space: pre-line;">{{ application.job_description|default:"No description added." }}</p>
+        </div>
+
+        <div class="card p-3 mb-3">
+            <h5>Notes</h5>
+            <p style="white-space: pre-line;">{{ application.notes|default:"No notes yet." }}</p>
+        </div>
+
+        <!-- AI Features -->
+        <div class="card p-3 mb-3">
+            <h5>🤖 AI Job Description Analyzer</h5>
+            <form method="post" action="{% url 'ai_analyze' application.pk %}" class="mb-3">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-primary" {% if not application.job_description %}disabled{% endif %}>
+                    {% if ai_analysis and ai_analysis.summary %}Re-run Analysis{% else %}Analyze Job Description{% endif %}
+                </button>
+                {% if not application.job_description %}<span class="text-muted small ms-2">Add a job description first.</span>{% endif %}
+            </form>
+
+            {% if ai_analysis and ai_analysis.summary %}
+            <div class="ai-box mb-2"><strong>Summary</strong><br>{{ ai_analysis.summary }}</div>
+            <div class="ai-box mb-2"><strong>Required Skills</strong><br>{{ ai_analysis.required_skills }}</div>
+            <div class="ai-box mb-2"><strong>Required Experience</strong><br>{{ ai_analysis.required_experience }}</div>
+            <div class="ai-box mb-2"><strong>Important Technologies</strong><br>{{ ai_analysis.important_technologies }}</div>
+            <div class="ai-box"><strong>Interview Preparation Suggestions</strong><br>{{ ai_analysis.interview_prep }}</div>
+            {% endif %}
+        </div>
+
+        <div class="card p-3 mb-3">
+            <h5>🤖 AI Resume Match Analysis <span class="badge bg-secondary">Optional</span></h5>
+            <form method="post" action="{% url 'ai_match' application.pk %}">
+                {% csrf_token %}
+                <div class="mb-2">{{ resume_form.resume_text }}</div>
+                <button type="submit" class="btn btn-sm btn-primary" {% if not application.job_description %}disabled{% endif %}>Analyze Match</button>
+            </form>
+            {% if ai_analysis and ai_analysis.match_analysis %}
+            <div class="ai-box mt-3">{{ ai_analysis.match_analysis }}</div>
+            {% endif %}
+        </div>
+
+        <div class="card p-3 mb-3">
+            <h5>🤖 AI Interview Question Generator <span class="badge bg-secondary">Optional</span></h5>
+            <form method="post" action="{% url 'ai_questions' application.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-primary" {% if not application.job_description %}disabled{% endif %}>Generate Questions</button>
+            </form>
+            {% if ai_analysis and ai_analysis.interview_questions %}
+            <div class="ai-box mt-3">{{ ai_analysis.interview_questions }}</div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 mb-3">
+            <div class="d-grid gap-2">
+                <a href="{% url 'application_update' application.pk %}" class="btn btn-outline-secondary">Edit Application</a>
+                <a href="{% url 'application_delete' application.pk %}" class="btn btn-outline-danger">Delete Application</a>
+            </div>
+        </div>
+
+        <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="mb-0">Interviews</h5>
+                <a href="{% url 'interview_create' application.pk %}" class="btn btn-sm btn-primary">+ Add</a>
+            </div>
+            {% if interviews %}
+            <ul class="list-group list-group-flush">
+                {% for interview in interviews %}
+                <li class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <strong>{{ interview.get_interview_type_display }}</strong>
+                        <span class="badge {% if interview.is_upcoming %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                            {{ interview.interview_datetime|date:"M d, Y H:i" }}
+                        </span>
+                    </div>
+                    {% if interview.meeting_link %}<a href="{{ interview.meeting_link }}" target="_blank" rel="noopener" class="small">Meeting link</a><br>{% endif %}
+                    {% if interview.notes %}<p class="small text-muted mb-1 mt-1">{{ interview.notes }}</p>{% endif %}
+                    <a href="{% url 'interview_update' interview.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <a href="{% url 'interview_delete' interview.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="text-muted small mb-0">No interviews scheduled yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+body {
+    background-color: #f5f6f8;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1.25rem;
+}
+
+.stat-card .number {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.ai-box {
+    background: #f8f9fa;
+    border-left: 4px solid #6f42c1;
+    padding: 1rem;
+    border-radius: 4px;
+    white-space: pre-line;
+}
+
+.badge-wishlist { background-color: #6c757d; }

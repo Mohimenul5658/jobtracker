@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{% if is_edit %}Edit{% else %}Add{% endif %} Interview - Job Tracker{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4 class="mb-3">{% if is_edit %}Edit Interview{% else %}Add Interview{% endif %}</h4>
+            <p class="text-muted">For: {{ application.job_title }} @ {{ application.company_name }}</p>
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Date & Time</label>
+                    {{ form.interview_datetime }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Interview Type</label>
+                    {{ form.interview_type }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Meeting Link</label>
+                    {{ form.meeting_link }}
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Notes</label>
+                    {{ form.notes }}
+                </div>
+                <button type="submit" class="btn btn-primary">{% if is_edit %}Save Changes{% else %}Add Interview{% endif %}</button>
+                <a href="{% url 'application_detail' application.pk %}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

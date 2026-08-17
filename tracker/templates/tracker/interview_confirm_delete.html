@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Delete Interview - Job Tracker{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+            <h4>Delete Interview?</h4>
+            <p>Are you sure you want to remove this {{ interview.get_interview_type_display }} on {{ interview.interview_datetime }}?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                <a href="{% url 'application_detail' interview.application.pk %}" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
